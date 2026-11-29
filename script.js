@@ -22,8 +22,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
 
 // Aparición al hacer scroll
 const io = new IntersectionObserver(entries => {
+  let turno = 0; // escalona los servicios que aparecen a la vez
   entries.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    if (!en.isIntersecting) return;
+    if (en.target.closest('.services__list')) en.target.style.transitionDelay = turno++ * 60 + 'ms';
+    en.target.classList.add('is-in');
+    io.unobserve(en.target);
   });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
@@ -47,10 +51,19 @@ document.querySelectorAll('[data-link]').forEach(a => {
   if (href) a.href = href; else a.hidden = true;
 });
 
-// Formulario: abre el correo del visitante con el mensaje redactado
+// Formulario: envía el mensaje al correo del estudio (servicio FormSubmit).
+// Si el envío falla, abre el correo del visitante como plan B.
 const form = document.getElementById('form');
 const note = form.querySelector('.form__note');
-form.addEventListener('submit', e => {
+const submitBtn = form.querySelector('button[type="submit"]');
+
+function mailtoFallback(f) {
+  const asunto = encodeURIComponent('Contacto desde la web — ' + f.get('nombre'));
+  const cuerpo = encodeURIComponent(f.get('mensaje') + '\n\n' + f.get('nombre') + '\n' + f.get('correo'));
+  location.href = `mailto:${CONTACTO.email}?subject=${asunto}&body=${cuerpo}`;
+}
+
+form.addEventListener('submit', async e => {
   e.preventDefault();
   const f = new FormData(form);
   const fields = [...form.querySelectorAll('input, textarea')];
@@ -66,8 +79,31 @@ form.addEventListener('submit', e => {
     note.textContent = 'El envío aún no está configurado. Escríbenos por otro medio, ¡gracias!';
     return;
   }
-  const asunto = encodeURIComponent('Contacto desde la web — ' + f.get('nombre'));
-  const cuerpo = encodeURIComponent(f.get('mensaje') + '\n\n' + f.get('nombre') + '\n' + f.get('correo'));
-  location.href = `mailto:${CONTACTO.email}?subject=${asunto}&body=${cuerpo}`;
-  note.textContent = 'Se abrió tu correo para enviar el mensaje.';
+
+  submitBtn.disabled = true;
+  note.textContent = 'Enviando…';
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONTACTO.email), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        nombre: f.get('nombre'),
+        correo: f.get('correo'),
+        mensaje: f.get('mensaje'),
+        _replyto: f.get('correo'),
+        _subject: 'Contacto desde etiqdesign.co — ' + f.get('nombre'),
+        _template: 'table',
+        _captcha: 'false'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) === 'false') throw new Error('envio');
+    form.reset();
+    note.textContent = '¡Gracias! Recibimos tu mensaje y te respondemos pronto.';
+  } catch (err) {
+    note.textContent = 'No pudimos enviarlo desde aquí. Se abrió tu correo para que lo envíes desde ahí, o escríbenos por WhatsApp.';
+    mailtoFallback(f);
+  } finally {
+    submitBtn.disabled = false;
+  }
 });

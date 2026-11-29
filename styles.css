@@ -46,13 +46,17 @@ p { margin: 0 0 1em; }
   display: inline-block; padding: .9em 1.6em; border-radius: 999px;
   background: var(--naranja); color: #fff; font-weight: 700; text-decoration: none;
   border: 2px solid var(--naranja); cursor: pointer; font: inherit; font-weight: 700;
-  transition: transform .2s, background .2s, color .2s;
+  transition: transform .2s, background .2s, color .2s, border-color .2s;
 }
-.btn:hover { transform: translateY(-2px); background: var(--carbon); border-color: var(--carbon); color: var(--crema); }
+.btn:hover { background: var(--carbon); border-color: var(--carbon); color: var(--crema); }
 .btn--ghost { background: transparent; border-color: var(--carbon); color: var(--carbon); }
 .btn--ghost:hover { background: var(--carbon); color: var(--crema); }
 .btn--dark { background: var(--carbon); border-color: var(--carbon); color: var(--crema); }
 .btn--dark:hover { background: var(--crema); color: var(--carbon); }
+/* el efecto de levantarse solo con mouse: en pantallas táctiles se quedaba pegado */
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+}
 .btn--sm { padding: .55em 1.2em; font-size: .9rem; }
 
 /* Navegación */
@@ -144,12 +148,14 @@ p { margin: 0 0 1em; }
   display: grid; grid-template-columns: repeat(2, 1fr); column-gap: clamp(24px, 6vw, 90px);
 }
 .services__list li {
-  display: flex; align-items: baseline; gap: 1.2rem;
   font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 500;
   padding: 1.1rem 0; border-top: 1px solid rgba(255, 245, 229, .22);
-  transition: padding-left .25s, color .25s;
 }
-.services__list li:hover { padding-left: 12px; color: var(--naranja); }
+/* el hover va en el contenido, para no chocar con la animación de aparición del li */
+.services__item { display: flex; align-items: baseline; gap: 1.2rem; transition: translate .25s, color .25s; }
+@media (hover: hover) {
+  .services__list li:hover .services__item { translate: 12px 0; color: var(--naranja); }
+}
 .services__list span { font-size: .8rem; color: var(--naranja); font-weight: 600; letter-spacing: .1em; }
 
 /* Valores */
@@ -246,7 +252,7 @@ p { margin: 0 0 1em; }
 .footer p { margin: 0; font-size: .85rem; opacity: .75; }
 
 /* Animación de entrada */
-.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
 /* Responsive */
@@ -265,6 +271,9 @@ p { margin: 0 0 1em; }
   .about__photo { max-width: 420px; }
   .services__list { grid-template-columns: 1fr; }
   .values__line + .values__line { margin-left: 0; text-align: left; }
+}
+@media (min-width: 561px) and (max-width: 860px) {
+  .hero__ast { --ast: 31vw; }
 }
 @media (max-width: 560px) {
   .hero { padding-bottom: 180px; }
