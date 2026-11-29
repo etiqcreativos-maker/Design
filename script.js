@@ -18,7 +18,11 @@ function setMenu(open) {
 }
 toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+  setMenu(false);
+  toggle.focus(); // el foco vuelve al botón del menú
+});
 
 // Aparición al hacer scroll
 const io = new IntersectionObserver(entries => {
@@ -39,6 +43,67 @@ document.querySelectorAll('[data-compare]').forEach(box => {
   range.addEventListener('input', set);
   set();
 });
+
+// Carrusel de piezas
+document.querySelectorAll('[data-carousel]').forEach(box => {
+  const track = box.querySelector('.carousel__track');
+  const dots = box.querySelectorAll('.carousel__dot');
+  const total = track.children.length;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  let actual = 0, espera;
+  const pintar = () => dots.forEach((d, i) => d.setAttribute('aria-current', i === actual));
+  const ir = i => {
+    actual = (i + total) % total;
+    track.scrollTo({ left: actual * track.clientWidth, behavior: quieto.matches ? 'auto' : 'smooth' });
+    pintar();
+  };
+  dots.forEach((d, i) => d.addEventListener('click', () => ir(i)));
+  track.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    ir(actual + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  // al deslizar con el dedo, actualiza el puntito cuando se detiene
+  track.addEventListener('scroll', () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => { actual = Math.round(track.scrollLeft / track.clientWidth); pintar(); }, 120);
+  }, { passive: true });
+  addEventListener('resize', () => { track.scrollLeft = actual * track.clientWidth; });
+});
+
+// Equipo: tocar la foto muestra qué hace cada uno
+const personas = [...document.querySelectorAll('.person')];
+function abrirPersona(elegida) {
+  personas.forEach(p => {
+    const abierta = p === elegida;
+    p.classList.toggle('is-open', abierta);
+    p.querySelector('.person__toggle').setAttribute('aria-expanded', abierta);
+  });
+}
+personas.forEach(p => p.querySelector('.person__toggle').addEventListener('click',
+  () => abrirPersona(p.classList.contains('is-open') ? null : p)));
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  abrirPersona(null);
+  if (document.activeElement.matches('.person__toggle')) document.activeElement.blur(); // sin marco naranja al cerrar
+});
+
+// Servicios: clic para desplegar la descripción (una a la vez)
+const servicios = [...document.querySelectorAll('.services__list li')];
+// en pantallas anchas cada columna es independiente: abrir uno no mueve el de al lado
+const columnas = document.querySelectorAll('.services__list ul');
+const dosColumnas = matchMedia('(min-width: 861px)');
+const repartir = () => servicios.forEach((li, i) => columnas[dosColumnas.matches ? i % 2 : 0].append(li));
+dosColumnas.addEventListener('change', repartir);
+repartir();
+servicios.forEach(li => li.querySelector('.services__item').addEventListener('click', () => {
+  const abrir = !li.classList.contains('is-open');
+  servicios.forEach(otro => {
+    const abierto = abrir && otro === li;
+    otro.classList.toggle('is-open', abierto);
+    otro.querySelector('.services__item').setAttribute('aria-expanded', abierto);
+  });
+}));
 
 // Enlaces de contacto
 const links = {

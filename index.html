@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>etiq studio — Estudio de diseño</title>
   <meta name="description" content="Estudio de diseño enfocado en lo que las marcas usan todos los días: branding, diseño web, piezas para redes, papelería creativa y más.">
-  <meta name="theme-color" content="#FFF5E5">
+  <meta name="theme-color" content="#2A2A2A">
   <link rel="canonical" href="https://etiqdesign.co/">
   <link rel="icon" type="image/svg+xml" href="assets/isotipo.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
 
   <header class="nav" id="top">
     <a class="nav__logo" href="#top" aria-label="etiq studio — inicio">
-      <img src="assets/logo.svg" alt="etiq studio" height="28">
+      <img src="assets/logo-claro.svg" width="300" height="54" alt="etiq studio">
     </a>
     <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
       <span></span><span></span>
@@ -52,12 +52,10 @@
 
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow">Estudio de diseño · 2026</p>
-      <h1>Somos un estudio de diseño que se centra en <em>lo esencial.</em></h1>
-      <p class="hero__sub">Diseñamos para redes, sitios web y papelería creativa, cuidando <strong><em>cada detalle que construye marca.</em></strong></p>
+      <h1><span>Somos un estudio de</span> <span>diseño que se centra</span> <span>en <em>lo esencial.</em></span></h1>
       <div class="hero__cta">
-        <a href="#portafolio" class="btn">Ver portafolio</a>
-        <a href="#contacto" class="btn btn--ghost">Trabajemos juntos</a>
+        <a href="#portafolio" class="btn btn--md">Ver portafolio</a>
+        <a href="#contacto" class="btn btn--ghost btn--md">Trabajemos juntos</a>
       </div>
       <svg class="hero__ast" aria-hidden="true"><use href="#ast"/></svg>
     </section>
@@ -65,65 +63,85 @@
     <!-- NOSOTROS -->
     <section class="about" id="nosotros">
       <div class="about__inner">
-      <div class="about__photo reveal">
-        <img src="assets/juanjo-lau-oscuro.webp" alt="Juanjo y Lau, fundadores de etiq studio" loading="lazy">
+      <div class="about__head reveal">
+        <h2 class="about__giant"><span>Quiénes</span> <span>somos<svg aria-hidden="true"><use href="#ast"/></svg></span></h2>
       </div>
       <div class="about__text reveal">
-        <p class="eyebrow eyebrow--light">Quiénes somos</p>
-        <h2>Dos caminos distintos que se <em>cruzaron en el diseño.</em></h2>
-        <p>Juanjo viene de la ingeniería de diseño de producto y Lau del diseño industrial. Y en lo visual encontramos una forma de <strong><em>construir marcas.</em></strong></p>
-        <p>Trabajamos de la mano con las marcas para <strong><em>entender lo que necesitan</em></strong> y cómo quieren verse.</p>
-        <p class="about__nace">Así nace <strong>etiq</strong>: dos formas de ver el diseño trabajando en una misma dirección.</p>
+        <p>Somos un estudio de diseño de Medellín. Nos sentamos a escuchar a cada marca y&nbsp;creamos todo un universo a su medida, para que se vea y se sienta como es.</p>
+        <p class="about__nace">Diseño pensado para que las marcas se vean tan bien como lo que hacen.</p>
       </div>
       </div>
     </section>
 
     <section class="team">
       <article class="person reveal">
-        <img src="assets/juanjo.webp" alt="Juanjo" loading="lazy">
-        <div>
-          <h3><svg aria-hidden="true"><use href="#ast"/></svg>Juanjo</h3>
-          <p>Detalle, estructura y concepto, donde la creatividad sale a flote.</p>
-        </div>
+        <figure class="person__photo">
+          <img src="assets/lau-foto.webp?v=4" width="1100" height="1375" alt="Lau mirando sobre el hombro, con una cúpula iluminada al fondo" loading="lazy">
+        </figure>
+        <button type="button" class="person__toggle" aria-expanded="false" aria-controls="info-lau" aria-label="Qué hace Lau"></button>
+        <h3>Lau<svg aria-hidden="true"><use href="#ast"/></svg></h3>
+        <p class="person__info" id="info-lau"><span>Conexión, idea y dirección: traduce lo que la marca necesita.</span></p>
       </article>
       <article class="person reveal">
-        <img src="assets/lau.webp" alt="Lau" loading="lazy">
-        <div>
-          <h3>Lau<svg aria-hidden="true"><use href="#ast"/></svg></h3>
-          <p>Conexión, idea y dirección: traduce lo que la marca quiere decir.</p>
-        </div>
+        <figure class="person__photo">
+          <img src="assets/juanjo-foto.webp" width="1100" height="1375" alt="Juanjo sonriendo, con gorra, en un parque" loading="lazy">
+        </figure>
+        <button type="button" class="person__toggle" aria-expanded="false" aria-controls="info-juanjo" aria-label="Qué hace Juanjo"></button>
+        <h3>Juanjo<svg aria-hidden="true"><use href="#ast"/></svg></h3>
+        <p class="person__info" id="info-juanjo"><span>Detalle, estructura y concepto, donde la creatividad sale a flote.</span></p>
       </article>
     </section>
 
     <!-- SERVICIOS -->
     <section class="services" id="servicios">
       <div class="services__head reveal">
-        <p class="eyebrow eyebrow--light">Nuestros servicios</p>
-        <h2>Diseñamos todo lo que <em>tu marca necesita</em> para verse bien y comunicar mejor.</h2>
+        <h2 class="services__giant"><span>Nuestros</span> <span>servicios<svg aria-hidden="true"><use href="#ast"/></svg></span></h2>
       </div>
-      <ul class="services__list">
-        <li class="reveal"><div class="services__item"><span>01</span>Diseño web</div></li>
-        <li class="reveal"><div class="services__item"><span>02</span>Branding</div></li>
-        <li class="reveal"><div class="services__item"><span>03</span>Fotografía de producto</div></li>
-        <li class="reveal"><div class="services__item"><span>04</span>Diseño de piezas</div></li>
-        <li class="reveal"><div class="services__item"><span>05</span>Papelería creativa</div></li>
-        <li class="reveal"><div class="services__item"><span>06</span>Marketing &amp; comunicaciones</div></li>
-        <li class="reveal"><div class="services__item"><span>07</span>Asesoría en creación de marca</div></li>
-        <li class="reveal"><div class="services__item"><span>08</span>Invitaciones digitales</div></li>
+      <!-- script.js reparte los servicios en las dos columnas en pantallas anchas -->
+      <div class="services__list">
+      <ul>
+        <li class="reveal">
+          <h3><button type="button" class="services__item" id="serv-btn-1" aria-expanded="false" aria-controls="serv-1"><span>01</span>Diseño web<svg aria-hidden="true"><use href="#ast"/></svg></button></h3>
+          <div class="services__panel" id="serv-1" role="region" aria-labelledby="serv-btn-1"><div><p>Diseñamos experiencias digitales funcionales y atractivas que reflejan la esencia de tu marca, conectan con tus clientes y convierten visitas en oportunidades.</p></div></div>
+        </li>
+        <li class="reveal">
+          <h3><button type="button" class="services__item" id="serv-btn-2" aria-expanded="false" aria-controls="serv-2"><span>02</span>Branding<svg aria-hidden="true"><use href="#ast"/></svg></button></h3>
+          <div class="services__panel" id="serv-2" role="region" aria-labelledby="serv-btn-2"><div><p>Construimos identidades visuales con personalidad. Desde el logotipo hasta la paleta de colores, tipografías y universo gráfico, creamos marcas auténticas, coherentes y memorables.</p></div></div>
+        </li>
+        <li class="reveal">
+          <h3><button type="button" class="services__item" id="serv-btn-3" aria-expanded="false" aria-controls="serv-3"><span>03</span>Contenido para redes sociales<svg aria-hidden="true"><use href="#ast"/></svg></button></h3>
+          <div class="services__panel" id="serv-3" role="region" aria-labelledby="serv-btn-3"><div><p>Creamos contenido visual y estratégico que comunica la esencia de tu marca, fortalece su presencia digital y genera conexiones reales con tu audiencia.</p></div></div>
+        </li>
+        <li class="reveal">
+          <h3><button type="button" class="services__item" id="serv-btn-4" aria-expanded="false" aria-controls="serv-4"><span>04</span>Papelería creativa<svg aria-hidden="true"><use href="#ast"/></svg></button></h3>
+          <div class="services__panel" id="serv-4" role="region" aria-labelledby="serv-btn-4"><div><p>Transformamos ideas en piezas impresas que comunican y sorprenden. Diseñamos tarjetas, empaques, etiquetas y otros elementos que hacen de cada detalle una experiencia de marca.</p></div></div>
+        </li>
+        <li class="reveal">
+          <h3><button type="button" class="services__item" id="serv-btn-5" aria-expanded="false" aria-controls="serv-5"><span>05</span>Asesoría de marca<svg aria-hidden="true"><use href="#ast"/></svg></button></h3>
+          <div class="services__panel" id="serv-5" role="region" aria-labelledby="serv-btn-5"><div><p>Te acompañamos a descubrir el potencial de tu marca, definir su dirección y construir una comunicación coherente con su esencia, propósito y objetivos.</p></div></div>
+        </li>
+        <li class="reveal">
+          <h3><button type="button" class="services__item" id="serv-btn-6" aria-expanded="false" aria-controls="serv-6"><span>06</span>Marketing y comunicaciones<svg aria-hidden="true"><use href="#ast"/></svg></button></h3>
+          <div class="services__panel" id="serv-6" role="region" aria-labelledby="serv-btn-6"><div><p>Desarrollamos estrategias de marketing y comunicación que dan visibilidad a tu marca, transmiten el mensaje adecuado y te acercan a las personas que quieres alcanzar.</p></div></div>
+        </li>
+        <li class="reveal">
+          <h3><button type="button" class="services__item" id="serv-btn-7" aria-expanded="false" aria-controls="serv-7"><span>07</span>Fotografía de producto<svg aria-hidden="true"><use href="#ast"/></svg></button></h3>
+          <div class="services__panel" id="serv-7" role="region" aria-labelledby="serv-btn-7"><div><p>Creamos imágenes cuidadas, estéticas y atractivas que resaltan las cualidades de tus productos, transmiten su valor y despiertan el interés de tus clientes.</p></div></div>
+        </li>
+        <li class="reveal">
+          <h3><button type="button" class="services__item" id="serv-btn-8" aria-expanded="false" aria-controls="serv-8"><span>08</span>Diseño de invitaciones digitales<svg aria-hidden="true"><use href="#ast"/></svg></button></h3>
+          <div class="services__panel" id="serv-8" role="region" aria-labelledby="serv-btn-8"><div><p>Diseñamos invitaciones digitales personalizadas que combinan estética y funcionalidad para anunciar tus momentos especiales de una manera única, elegante y memorable.</p></div></div>
+        </li>
       </ul>
+      <ul></ul>
+      </div>
     </section>
 
-    <!-- VALORES -->
-    <section class="values">
-      <p class="values__line reveal">Trabajamos desde <em>la claridad, la estética</em> y el detalle.</p>
-      <p class="values__line reveal">Creemos en marcas <em>coherentes</em> y bien pensadas.</p>
-    </section>
 
     <!-- PORTAFOLIO -->
     <section class="work" id="portafolio">
       <div class="work__head reveal">
-        <p class="eyebrow">Portafolio</p>
-        <h2>Proyectos <em>recientes</em></h2>
+        <h2 class="work__giant">Portafolio<svg aria-hidden="true"><use href="#ast"/></svg></h2>
       </div>
 
       <!-- Voreios -->
@@ -132,35 +150,11 @@
           <p class="tag">Diseño web · SEO</p>
           <h3>Voreios Energía</h3>
           <p>Rediseñamos la web de Voreios. Simplificamos la estructura, ordenamos la información y construimos una experiencia más clara y funcional.</p>
-          <div class="ba-lists">
-            <div>
-              <h4>Antes</h4>
-              <ul>
-                <li>Falta de jerarquía visual</li>
-                <li>Exceso de información</li>
-                <li>Navegación poco clara</li>
-                <li>Interfaz saturada</li>
-                <li>Peso tipográfico desbalanceado</li>
-                <li>Sin SEO bien estructurado</li>
-              </ul>
-            </div>
-            <div>
-              <h4>Después</h4>
-              <ul>
-                <li>Jerarquía visual clara</li>
-                <li>Navegación más intuitiva</li>
-                <li>Contenido organizado</li>
-                <li>Uso estratégico del espacio</li>
-                <li>Interfaz limpia y coherente</li>
-                <li>SEO</li>
-              </ul>
-            </div>
-          </div>
         </div>
         <div class="compare" data-compare>
-          <img class="compare__after" src="assets/voreios-despues.jpg" alt="Sitio web de Voreios después del rediseño" loading="lazy">
+          <img class="compare__after" src="assets/voreios-despues.jpg" width="1100" height="1289" alt="Sitio web de Voreios después del rediseño" loading="lazy">
           <div class="compare__before">
-            <img src="assets/voreios-antes.jpg" alt="Sitio web de Voreios antes del rediseño" loading="lazy">
+            <img src="assets/voreios-antes.jpg" width="1100" height="1221" alt="Sitio web de Voreios antes del rediseño" loading="lazy">
           </div>
           <span class="compare__label compare__label--b">Antes</span>
           <span class="compare__label compare__label--a">Después</span>
@@ -176,19 +170,66 @@
           <h3>Espíritu de Montaña</h3>
           <p>Diseñamos una serie de 6 piezas para comunicar experiencias que se viven sobre ruedas. Cada flyer fue pensado para transmitir <strong><em>movimiento, energía y conexión</em></strong> con el entorno de cada destino.</p>
         </div>
-        <figure class="project__img">
-          <img src="assets/espiritu-montana.jpg" alt="Ciclista de montaña en un sendero, imagen de la serie de flyers Espíritu de Montaña" loading="lazy">
-        </figure>
+        <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Piezas diseñadas para Espíritu de Montaña" data-carousel>
+          <ul class="carousel__track" tabindex="0">
+              <li class="carousel__slide" aria-label="1 de 6">
+                <img src="assets/espiritu/pueblos-dorados.webp" width="900" height="1125" alt="Flyer: Pueblos Dorados, Ruta Muisca, 27 al 29 de junio de 2026" loading="lazy">
+              </li>
+              <li class="carousel__slide" aria-label="2 de 6">
+                <img src="assets/espiritu/santa-marta.webp" width="900" height="1125" alt="Flyer: Santa Marta Bike, del mar Caribe a la sierra, 15 al 18 de agosto de 2026" loading="lazy">
+              </li>
+              <li class="carousel__slide" aria-label="3 de 6">
+                <img src="assets/espiritu/peru.webp" width="900" height="1125" alt="Flyer: Perú, la grandeza de los Andes, 5 al 13 de octubre de 2026" loading="lazy">
+              </li>
+              <li class="carousel__slide" aria-label="4 de 6">
+                <img src="assets/espiritu/casanare.webp" width="900" height="1125" alt="Flyer: Bike Safari Tour en Casanare, 11 al 16 de noviembre de 2026" loading="lazy">
+              </li>
+              <li class="carousel__slide" aria-label="5 de 6">
+                <img src="assets/espiritu/costa-rica.webp" width="900" height="1125" alt="Flyer: Costa Rica, península de Guanacaste, 23 al 28 de noviembre de 2026" loading="lazy">
+              </li>
+              <li class="carousel__slide" aria-label="6 de 6">
+                <img src="assets/espiritu/patagonia.webp" width="900" height="1125" alt="Flyer: Patagonia Argentina, 1 al 10 de marzo de 2027" loading="lazy">
+              </li>
+          </ul>
+          <div class="carousel__nav">
+            <button type="button" class="carousel__dot" aria-label="Ver pieza 1 de 6" aria-current="true"></button>
+            <button type="button" class="carousel__dot" aria-label="Ver pieza 2 de 6"></button>
+            <button type="button" class="carousel__dot" aria-label="Ver pieza 3 de 6"></button>
+            <button type="button" class="carousel__dot" aria-label="Ver pieza 4 de 6"></button>
+            <button type="button" class="carousel__dot" aria-label="Ver pieza 5 de 6"></button>
+            <button type="button" class="carousel__dot" aria-label="Ver pieza 6 de 6"></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pakto Legal: por completar -->
+      <article class="project project--vacio reveal">
+        <div class="project__info">
+          <h3>Pakto Legal</h3>
+        </div>
+      </article>
+
+      <!-- Doris Gil Alta Costura: por completar -->
+      <article class="project project--rev project--vacio reveal">
+        <div class="project__info">
+          <h3>Doris Gil Alta Costura</h3>
+        </div>
+      </article>
+
+      <!-- Liseth Cañas Odontóloga: por completar -->
+      <article class="project project--vacio reveal">
+        <div class="project__info">
+          <h3>Liseth Cañas Odontóloga</h3>
+        </div>
       </article>
     </section>
 
     <!-- CONTACTO -->
     <section class="contact" id="contacto">
-      <svg class="contact__ast" aria-hidden="true"><use href="#ast"/></svg>
       <div class="contact__inner reveal">
-        <h2>Trabajemos <em>juntos.</em></h2>
-        <p>Cuéntanos sobre tu marca y qué necesitas. Te respondemos pronto.</p>
-
+        <h2 class="contact__giant">¡Hablemos!<svg aria-hidden="true"><use href="#ast"/></svg></h2>
+        <div class="contact__cols">
+          <div>
         <form class="form" id="form" novalidate>
           <label>Nombre
             <input type="text" name="nombre" autocomplete="name" required>
@@ -199,7 +240,7 @@
           <label>¿En qué podemos ayudarte?
             <textarea name="mensaje" rows="4" required></textarea>
           </label>
-          <button type="submit" class="btn btn--dark">Enviar mensaje</button>
+          <button type="submit" class="btn btn--md">Enviar mensaje</button>
           <p class="form__note" role="status" aria-live="polite"></p>
         </form>
 
@@ -208,15 +249,17 @@
           <li><a data-link="whatsapp" href="#contacto" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a data-link="instagram" href="#contacto" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <img src="assets/logo-claro.svg" alt="etiq studio" height="26">
+    <img src="assets/logo-claro.svg" width="300" height="54" alt="etiq studio">
     <p>© <span id="year">2026</span> etiq studio · Juanjo &amp; Lau</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
